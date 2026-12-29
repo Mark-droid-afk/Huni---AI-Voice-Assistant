@@ -10,8 +10,8 @@ def public():
 
 def check_invite(invite):
     """Online, only people you gave the invite code to can create an account."""
-    code = os.getenv("INVITE_CODE", "")
-    if public() and (len(code) < 8 or not hmac.compare_digest(invite.encode(), code.encode())):
+    code = os.getenv("INVITE_CODE", "").strip()  # leave unset to let anyone sign up
+    if public() and code and not hmac.compare_digest(invite.strip().encode(), code.encode()):
         raise ValueError("A valid invite code is needed to sign up.")
 
 def install(app):

@@ -62,7 +62,7 @@ class AccountTests(unittest.TestCase):
                 return {"X-Code": client.post("/api/" + path, json=body or None).json()["token"]}
             a, b = token("signup", username="mark", password="secret123"), token("guest")
             client.post("/api/items", json={"kind": "note", "text": "private"}, headers=a)
-            self.assertEqual(client.get("/api/items", headers=b).json()["note"], [])
+            self.assertNotIn("private", str(client.get("/api/items", headers=b).json()))
             self.assertEqual(client.post("/api/items", json={"kind": "note", "text": "<script>"}, headers=a).status_code, 400)
             self.assertEqual(client.post("/api/login", json={"username": "mark", "password": "nope"}).status_code, 400)
             client.post("/api/logout", headers=a)
@@ -119,7 +119,10 @@ class OnlineTests(unittest.TestCase):
         os.environ.update(PUBLIC="1", INVITE_CODE="invite-me-123")
         try:
             client = TestClient(create_app(FakeLLM(), SqliteRepository(":memory:"), History()))
-            self.assertEqual(client.post("/api/guest").status_code, 403)
+            guest = {"X-Code": client.post("/api/guest").json()["token"]}
+            self.assertTrue(client.get("/api/items", headers=guest).json()["task"])
+            self.assertEqual(client.post("/api/items", json={"kind": "note", "text": "x"}, headers=guest).status_code, 403)
+            self.assertEqual(client.post("/api/chat", json={"text": "hi"}, headers=guest).status_code, 403)
             self.assertEqual(client.get("/api/items", headers={"X-Code": "test-code-123"}).status_code, 401)
             who = {"username": "mark", "password": "secret123"}
             self.assertEqual(client.post("/api/signup", json=who).status_code, 400)

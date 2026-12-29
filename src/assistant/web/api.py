@@ -62,6 +62,9 @@ def create_app(llm=None, repo=None, history=None):
             space = accounts.space(x_code, request.url.path != "/api/due")
         if not space:
             raise HTTPException(401, "Please sign in")
+        looking = request.method == "GET" or request.url.path in ("/api/due", "/api/ping")
+        if space is not owner and not looking and accounts.sessions[x_code][0] == "guest":
+            raise HTTPException(403, "Guest mode is view only. Create an account to make changes.")
         current.set(space)
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -94,13 +97,11 @@ def create_app(llm=None, repo=None, history=None):
 
     @app.post("/api/guest")
     def guest():
-        if limits.public():
-            raise HTTPException(403, "Guest mode is off online")
         return accounts.guest()
 
     @app.get("/api/config")
     def config():
-        return {"guest": not limits.public(), "invite": limits.public()}
+        return {"guest": True, "invite": limits.public() and bool(os.getenv("INVITE_CODE", "").strip())}
 
     @app.post("/api/logout")
     def logout(x_code: str = Header("")):

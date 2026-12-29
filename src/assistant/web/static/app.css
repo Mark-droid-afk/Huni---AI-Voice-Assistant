@@ -130,3 +130,7 @@ nav [data-view=settings]{display:grid}
 
 .no-guest .guest{display:none!important}.invite{display:none}.needs-invite .invite{display:block}
 .hide-extras .talk .actions,.hide-quick #quick{display:none!important}
+
+.view-only #quick{display:none!important}
+#guestbar{position:fixed;left:50%;translate:-50% 0;top:10px;z-index:4;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 130px);background:var(--card);border:2px solid var(--orange);border-radius:16px;padding:6px 12px;font-size:13px}
+@media(max-width:600px){#guestbar{left:8px;translate:none}}

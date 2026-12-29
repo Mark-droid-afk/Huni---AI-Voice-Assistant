@@ -19,3 +19,8 @@ VIEWS.settings = () => [...settingsFeatures(), card('', 'Features', OPTIONAL.map
   el('span', {}, label, el('small', {}, hint)),
   button(shown(key) ? 'Shown' : 'Hidden', () => { store.set('hide-' + key, shown(key) ? '1' : '0'); applyFeatures(); render(); }, shown(key) ? '' : 'ghost'))))];
 applyFeatures(); render();
+
+if (sessionStorage.getItem('huni-user') === 'guest') {
+  document.body.classList.add('view-only');
+  document.body.append(el('div', {id: 'guestbar'}, 'Guest mode: view only, with sample data.', button('Create account', () => signOut())));
+}

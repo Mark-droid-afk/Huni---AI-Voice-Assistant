@@ -1,5 +1,6 @@
 """Accounts, guest sessions and a separate database for each person."""
 import contextvars, hashlib, hmac, os, re, secrets, sqlite3, threading, time
+from datetime import date, timedelta
 from pathlib import Path
 from ..infrastructure.database import SqliteRepository
 from ..infrastructure.history import JsonHistory
@@ -77,6 +78,13 @@ class Accounts:
             if sum(s[0] == "guest" for s in self.sessions.values()) >= 20:
                 raise ValueError("Too many guests right now.")
         repo = SqliteRepository(":memory:")
+        day = f"{date.today()}"
+        soon = f"{date.today() + timedelta(days=2)}"
+        for kind, text, due, amount in (("task", "[urgent] Submit the project report", soon, 0), ("task", "[normal] Clean the room", "", 0),
+                ("reminder", "Pay the internet bill", f"{soon}T09:00", 0), ("expense", "fare: jeepney", day, 26),
+                ("expense", "food: lunch", day, 95), ("note", "Huni turns what you say into tasks and reminders", day, 0),
+                ("grocery", "rice x2", "", 110)):
+            repo.add(kind, text, due, amount)
         return self._session("guest", (repo, self.make(repo, None), threading.Lock()))
 
     def _session(self, name, space):
