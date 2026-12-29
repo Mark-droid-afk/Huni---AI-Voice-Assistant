@@ -134,3 +134,7 @@ nav [data-view=settings]{display:grid}
 .view-only #quick{display:none!important}
 #guestbar{position:fixed;left:50%;translate:-50% 0;top:10px;z-index:4;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 130px);background:var(--card);border:2px solid var(--orange);border-radius:16px;padding:6px 12px;font-size:13px}
 @media(max-width:600px){#guestbar{left:8px;translate:none}}
+
+.no-motion *{animation:none!important;transition:none!important}
+#logout{color:#D6455D}@media(min-width:800px){#logout{margin-top:auto}}
+.pw{position:relative;display:block}.pw input{padding-right:48px}.pw .eye{position:absolute;right:6px;top:50%;translate:0 -50%;background:none;color:var(--soft);padding:6px;line-height:0}
