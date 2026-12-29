@@ -1,0 +1,13 @@
+.env
+*.db
+credentials.json
+token.json
+__pycache__/
+*.egg-info/
+.venv/
+history.json
+errors.log
+activity.log
+alerts.log
+data/
+devices.json

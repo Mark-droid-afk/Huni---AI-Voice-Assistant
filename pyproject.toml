@@ -1,0 +1,16 @@
+[build-system]
+requires=["setuptools"]
+build-backend="setuptools.build_meta"
+[project]
+name="assistant"
+version="7.0.0"
+requires-python=">=3.10"
+dependencies=["groq","edge-tts","sounddevice","soundfile","numpy","requests","pyttsx3","pypdf","pillow","pyautogui","pyperclip","psutil","ddgs","python-dotenv","PyQt6","pynput","fastapi","uvicorn","webauthn","pywebpush"]
+[project.optional-dependencies]
+wake=["openwakeword"]
+offline=["faster-whisper"]
+calendar=["google-api-python-client","google-auth-oauthlib"]
+[tool.setuptools.packages.find]
+where=["src"]
+[tool.setuptools.package-data]
+"assistant.web"=["static/*"]

@@ -1,0 +1,8 @@
+.env
+*.db
+history.json
+credentials.json
+token.json
+.venv
+data
+devices.json
