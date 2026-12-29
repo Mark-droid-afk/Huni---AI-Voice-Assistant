@@ -1,4 +1,4 @@
-# Huni (v7)
+# Huni 
 1. Double-click `setup.bat` (Windows, needs Python 3.10+). Next time use `run.bat`.
 2. In Settings, paste your Groq API key, save, restart.
 
